@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emberfrost: Court of Beasts</title>
+  <meta name="description" content="An animated chess game where a court of frost beasts battles a court of ember beasts.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Emberfrost <span>Court of Beasts</span></h1>
+    <nav>
+      <button id="btnNew" class="primary">New game</button>
+      <button id="btnUndo">Undo</button>
+      <button id="btnFlip">Flip board</button>
+      <button id="btnLegend">The beasts</button>
+      <button id="btnSettings">Settings</button>
+      <button id="btnSound" aria-pressed="true">Sound on</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="board" aria-label="Chess board"></canvas>
+      <button id="skip" class="skip hidden">Tap or press Space to skip</button>
+      <div id="tip" class="tip hidden"></div>
+      <div id="banner" class="banner hidden" role="status">
+        <div id="bannerIcon" class="banner-icon"></div>
+        <h2 id="bannerTitle"></h2>
+        <p id="bannerText"></p>
+        <div class="row">
+          <button id="bannerNew" class="primary">New game</button>
+          <button id="bannerClose">View the board</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel">
+      <div class="turn">
+        <div id="turnIcon" class="turn-icon"></div>
+        <div>
+          <div id="status" class="status"></div>
+          <div id="sub" class="sub"></div>
+        </div>
+      </div>
+      <div class="caps">
+        <div><h3>Frost Court captured</h3><div id="capW" class="cap"></div></div>
+        <div><h3>Ember Court captured</h3><div id="capB" class="cap"></div></div>
+      </div>
+      <h3>Moves</h3>
+      <ol id="moves" class="moves"></ol>
+      <p class="hint">Click or tap a beast, then a glowing square. You can also drag. Ctrl+Z undoes, F flips the board.</p>
+    </aside>
+  </main>
+
+  <dialog id="dlgNew">
+    <form id="formNew" method="dialog">
+      <h2>New game</h2>
+      <fieldset>
+        <legend>Opponent</legend>
+        <label><input type="radio" name="mode" value="ai" checked> The computer</label>
+        <label><input type="radio" name="mode" value="pvp"> Two players on this device</label>
+      </fieldset>
+      <div id="aiOptions">
+        <fieldset>
+          <legend>Your court</legend>
+          <label><input type="radio" name="side" value="w" checked> Frost Court (moves first)</label>
+          <label><input type="radio" name="side" value="b"> Ember Court</label>
+          <label><input type="radio" name="side" value="random"> Surprise me</label>
+        </fieldset>
+        <label class="block">Difficulty
+          <select name="level"></select>
+        </label>
+      </div>
+      <div class="row end">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Start</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgSettings">
+    <form id="formSettings" method="dialog">
+      <h2>Settings</h2>
+      <label class="block">Animation speed
+        <select name="speed">
+          <option value="0.5">Slow (0.5×)</option>
+          <option value="0.75">Relaxed (0.75×)</option>
+          <option value="1">Normal (1×)</option>
+          <option value="1.5">Brisk (1.5×)</option>
+          <option value="2">Fast (2×)</option>
+          <option value="3">Very fast (3×)</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Capture battles</legend>
+        <label><input type="radio" name="battles" value="full"> Full battles</label>
+        <label><input type="radio" name="battles" value="short"> Short battles</label>
+        <label><input type="radio" name="battles" value="off"> Off (pieces just vanish)</label>
+      </fieldset>
+      <label><input type="checkbox" name="zoom"> Move the camera in for battles</label>
+      <label><input type="checkbox" name="hints"> Show legal moves</label>
+      <label><input type="checkbox" name="sound"> Sound</label>
+      <label class="block">Volume <input type="range" name="volume" min="0" max="100" step="5"></label>
+      <div class="row end"><button type="submit" class="primary">Done</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgPromo">
+    <form method="dialog">
+      <h2>Your Hedgehog Squire reached the far side</h2>
+      <p>Choose what it becomes.</p>
+      <div id="promoChoices" class="promo-grid"></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgLegend">
+    <form method="dialog">
+      <h2>The beasts of the two courts</h2>
+      <p>Chess rules are standard. Each beast plays one chess piece, and every capture becomes a short fight that depends on who attacks whom.</p>
+      <div id="legendRows" class="legend"></div>
+      <div class="row end"><button type="submit" class="primary">Close</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/anim.js"></script>
+  <script src="js/chess.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/beasts.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
